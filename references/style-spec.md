@@ -1,50 +1,52 @@
-# Cube Plot Style · 样式参考
+# Cube Plot Style guide
 
-以下尺寸以成品中的 pt 表示，scatter 的 s 用 pt²。数值是起绘值；同一组比较须同步调整。新图型先确定信息角色，再选视觉编码。
+Dimensions below are starting values in points at final publication size. Matplotlib scatter area (`s`) is in square points. Adjust comparable panels together.
 
-## 公共样式
+## Shared style
 
-所有颜色以 [palette.json](palette.json) 为唯一来源，[调色板图](palette.png) 同时列出分类色、中性色、描边和色带。原图有语义色时，按原意对应到已登记色系。图例、指示线、端点和误差带继承所指向的系列。
+Use [palette.json](palette.json) as the source of all authored colors. The [visual palette](palette.png) shows categorical shades, neutrals, edges, and continuous scales. When revising a figure, map existing color meanings to the corresponding registered families. Legend keys, guides, endpoints, and uncertainty bands inherit the series they describe.
 
-白色画布；坐标框 #444444、0.8 pt，外向刻度。字体优先 Times New Roman、Times、DejaVu Serif，数学字体 STIX；中文选已安装且覆盖字形的字体。常规轴名 10–11 pt、刻度 8–9 pt、图例 8 pt；窄面板先减少刻度而非持续缩字。确有区分面板的需要才写简短标题，10–12 pt 加粗。默认无图内叙述。
+Use a white canvas, a 0.8 pt frame in `#444444`, and outward ticks. Prefer Times New Roman, Times, then DejaVu Serif, with STIX for math. For labels in other scripts, choose an installed font with the necessary glyphs. Start with 10-11 pt axis labels, 8-9 pt tick labels, and an 8 pt legend. In narrow panels, reduce tick count before shrinking the type. Use a short bold 10-12 pt title only when needed to distinguish panels. Keep narrative text outside the plot.
 
-类别按红、蓝、绿、黄、粉、浅紫依次取色，在每个面板按图型选档。同一类别有序细分时，在该行由浅到深取色：单档按图型，两档 1/3，三档 1/3/4，四档 1/2/3/4。先按整组图的全部类别与子组确定映射，跨面板固定。已有语义对照优先，连续量沿用热力图色带。
+Assign families in this order: red, blue, green, yellow, pink, purple. Choose the shade by chart type. For ordered subgroups within a family, use shades 1 and 3 for two groups, 1, 3, and 4 for three, and 1 through 4 for four. Assign colors across the full comparison before drawing individual panels. Keep established semantic contrasts and use a registered continuous scale for continuous quantities.
 
-[独立调色板](palette.png)列出各档 HEX 与 RGB。蓝色第 3 档为 #5FA6D2；第 1、2 档分别按 sRGB 通道将基础蓝与白色混合，蓝占 40%、70%。红、蓝第 4 档使用校准色 #76171D、#123F64。其余色系第 4 档按通道外推一个步长，即 2 × 第 3 档 − 第 2 档，四舍五入并限制在 0–255。
+The palette lists HEX and RGB for every shade. Blue shade 3 is `#5FA6D2`. Blue shades 1 and 2 mix that blue with white in sRGB channels, using 40% and 70% blue respectively. Red and blue shade 4 use the calibrated colors `#76171D` and `#123F64`. For the other families, calculate each channel of shade 4 as twice shade 3 minus shade 2, round to the nearest integer, and clamp to 0-255.
 
-Matplotlib 中 `family_shades("blue", 3)` 返回蓝色第 1、3、4 档；折线和柱状辅助函数可传 `color_family="blue"`，按系列总数选择。过程与轨迹折线传 `line_kind="process"`，统计折线默认 `line_kind="statistics"`；自定义绘图可用 `series_palette("process")` 取同一组色。
+In Matplotlib, `family_shades("blue", 3)` returns blue shades 1, 3, and 4. The line and bar helpers accept `color_family="blue"` and select shades by the total series count. Use `line_kind="process"` for trajectories. Statistical lines default to `line_kind="statistics"`. Custom plots can obtain the same series colors with `series_palette("process")`.
 
-读取数值确有帮助才加浅网格（#D9D9D9、0.5 pt、alpha 0.55，置于数据下）；柱图通常只留数值轴网格。定义比较的等值线用灰色短虚线约 1 pt，阈值用细点线约 0.8 pt。分隔线只画在实际组界。数据主线用实线；区分另一过程或参照时可用虚线 (4,2)、点划线或点线，图例同步。不能凭空增加强调线。
+Add a pale grid only where it helps read values: `#D9D9D9`, 0.5 pt, alpha 0.55, behind the data. Bar charts usually need a grid only on the value axis. Use short gray dashes around 1 pt for an equality guide and a fine dotted line around 0.8 pt for a threshold. Put separators at actual group boundaries. Start with solid data lines. A second process or reference may use a (4, 2) dash pattern, dash-dot, or dotted line, with a matching legend key.
 
-图例用白底、细灰框、紧凑项距；透明度起点 0.8。先选数据稀疏位置，避免用透明框压住数据；双轴、颜色与形状的含义用同一图例表达。多图共用时只保留顶部一份，可分行。图例不可塞进轴内时先改画幅或行列，不另外拆出轴外第二个图例。
+Use a white legend background, a thin gray frame, compact spacing, and an initial frame alpha of 0.8. Choose an open part of the panel. Combine both axes and all color and shape encodings in one key. Place a shared legend above the panels and wrap it as needed. If an in-axis legend does not fit, adjust the canvas or the number of legend columns.
 
-## 折线
+## Line charts
 
-每个可见标记都画轮廓，混合图中的折线、普通节点、关键节点、端点和图例样键同样适用。实心标记使用白色细边，按标记直径（pt）的 1/16 取线宽，最小 0.2 pt。空心标记用系列色描边并保留空心；加号、叉号等开放标记用系列色画笔画。未编码标记的参考线维持原样。Matplotlib 的封闭标记可调用 `line_marker_style(color, size, hollow=...)`，用 scatter 叠加在折线上的标记也显式设置对应的 edgecolors 和 linewidths。
+Outline every visible marker, including ordinary nodes, key stages, endpoints, and legend keys. This also applies to lines in mixed figures. Give filled markers a white outline one sixteenth of the marker diameter in points, with a 0.2 pt minimum. Outline hollow markers in the series color and use that color for the strokes of open symbols such as plus signs and crosses. Leave unmarked reference lines unmarked. For closed Matplotlib markers, use `line_marker_style(color, size, hollow=...)`. Set matching `edgecolors` and `linewidths` on scatter markers overlaid on a trajectory.
 
-- **过程或轨迹**：采用第 4 档，沿真实次序连线。起点为 1.25 pt 线、普通节点 s=12、关键阶段 s=21；端点本身是比较对象时可用 s=38 的星标。普通点可用 alpha 0.48，关键阶段用实色。圆／方或空心／实心区分不同过程；密集采样少画标记，不抽掉数据。误差线须有实际统计定义，并与主线同色、较细。
-- **统计比较**：采用第 3 档，在真实离散观测处放点，线宽约 2 pt、标记直径 5–6 pt。可用实线方、虚线三角、点划线圆、点线菱；密集序列按成品宽度调小标记。仅在两个量确需不同单位时用双轴，轴名写单位，图例合并。不同面板中同一量维持同一范围。
+- **Processes and trajectories.** Use shade 4 and join observations in their actual order. Start with a 1.25 pt line, ordinary nodes at `s=12`, and key stages at `s=21`. When the endpoint itself is under comparison, a star at `s=38` can identify it. Ordinary nodes may use alpha 0.48 and key stages full opacity. Distinguish processes with circles and squares or hollow and filled symbols. On a dense trajectory, show fewer markers while retaining all observations in the line. Error bars must have a defined statistical meaning and use a thinner stroke in the series color.
+- **Statistical comparisons.** Use shade 3. Place markers at observed values, starting with a 2 pt line and 5-6 pt marker diameters. Options include solid lines with squares, dashed lines with triangles, dash-dot lines with circles, and dotted lines with diamonds. Reduce marker size on dense series at final width. Use dual axes only when the quantities require different units. Label the units and merge the legend. Keep limits consistent for the same measure across panels.
 
-## 柱状图
+## Bar charts
 
-组内等宽、组间明显留隙；以类别间距为 1，组宽起点为 min(0.82, max(0.50, 0.164 × 系列数))，均分给组内各柱。柱体及对应图例直接使用第 2 档填充，以填充色各通道的 75% 绘制约 0.8 pt 描边。混合图中的折线按其过程或统计含义独立选档。使用斜线、交叉纹或点纹区分系列时，纹路使用各系列的柱体描边色，新图默认纹线宽约 0.53 pt；复用原图样式时按其原纹线宽的 2/3 绘制。图例色块沿用对应柱体的纹样、纹色和纹线宽。密集通道可取消纹理，以 0.6–0.9 的透明度区分重叠层。幅度柱保留零基线，正负数据共用零线。
+Use equal bar widths within groups and a visible gap between groups. With category spacing of 1, start with a group width of `min(0.82, max(0.50, 0.164 * series_count))` and divide it evenly among the bars. Fill bars and their legend keys directly with shade 2. Draw the outline at about 0.8 pt using 75% of each fill channel. Style neighboring lines according to their own purpose.
 
-## 散点图
+Use the outline color for diagonal hatching, crosshatching, or dots. Start at about 0.53 pt for new hatch strokes. When adapting an existing reference style, use two thirds of its original hatch stroke width. Match the legend to the bar pattern, ink, and stroke width. Dense channel comparisons may omit hatching and use alpha 0.6-0.9 for overlapping layers. Preserve the zero baseline for magnitude bars and align zero across scales for positive and negative values.
 
-按成品中的点径、重叠程度和信息层级选档。普通点云优先用第 3 档，密集重叠的点云用第 2 档，明确作背景的参照点用第 1 档；稀疏且小的点或需要突出的点可用第 4 档。已有组别或连续数值占用明度编码时优先保留该映射。按比较单元统一映射，不因某一面板更拥挤就改变同一组别的含义。用 Matplotlib 时可在尺寸与轴限确定后调用 `pts.set_facecolor(scatter_color(pts, "blue"))`，根据最终导出图确认区分度。
+## Scatter plots
 
-通常从 s=10–14、alpha 0.45–0.75、边缘 0–0.2 pt 起步，先看成品遮挡。形状区分状态，色相区分组别；需要强调中心时用比样本点更大的实心标记，同色系深边。边缘密度只有当分布本身是研究问题时才加，填充 alpha 约 0.10，轮廓线约 1–1.5 pt。比较两个状态的坐标时用一致的范围和比例；等值虚线仅用于明确的相等基准。
+Choose shades using the marker size, overlap, and role at final figure dimensions. Start with shade 3 for ordinary point clouds, shade 2 for dense overlap, shade 1 for background references, and shade 4 for small sparse points or a focal group. Preserve any shade encoding for groups or measured values. Make the assignment across the comparison so a change in panel density does not change a group's meaning. After setting the axes and figure size, use `pts.set_facecolor(scatter_color(pts, "blue"))` and inspect the export.
 
-## 热力图
+Start with `s=10-14`, alpha 0.45-0.75, and 0-0.2 pt edges. Use shapes for states and hues for groups. When a center is part of the comparison, use a larger filled marker with a darker edge from the same family. Add marginal densities only when the distribution matters. Start at fill alpha 0.10 with a 1-1.5 pt outline. When comparing coordinates for two states, match their limits and aspect ratio. Draw an equality guide only when equality is the intended reference.
 
-有符号量用 RdBu_r 并以零为中心；单向强度用 YlGnBu，有序蓝色层级用 Blues。密度或同色系内部的平滑渐变使用 `density_cmap(family)`，从纸白依次经过四档，以 sRGB 插值。在被比较的矩阵间共享同一归一化、范围和单位。掩蔽缺失或未定义单元，区别于有效的零；默认不插值、不画逐格边线或贴值。色条紧邻矩阵，标明数值含义；刻度只保留有解释力的值。按数据几何决定单元比例。
+## Heatmaps
 
-## 定性图
+Use `RdBu_r` centered on zero for signed quantities, `YlGnBu` for one-sided magnitudes, and `Blues` for ordered blue levels. For density or smooth variation within a family, `density_cmap(family)` interpolates in sRGB from paper white through the four shades. Matrices under comparison share normalization, limits, and units. Mask missing or undefined cells so they remain distinct from measured zeros. By default, show cells without interpolation, cell borders, or value labels. Place the labeled colorbar next to the matrix and choose meaningful ticks. Set cell aspect according to the geometry of the data.
 
-先写清比较单位和阅读次序，再选择成对样例、同尺度并排视图、阶段序列或示意图。通过位置对齐、相同裁切、统一颜色及面板顺序表达关系；需要辨明对象时使用短标签或轴名。只有方向本身是主张且位置顺序不足以解释时才连接对象。示意层、个案与真实测量分别标明身份，不用视觉移动制造趋势。
+## Qualitative comparisons
 
-## 配色核对
+Identify the unit of comparison and reading order before choosing paired examples, aligned views at the same scale, a stage sequence, or a diagram. Convey relationships through alignment, matching crops, consistent color meanings, and panel order. Use short labels where the objects would otherwise be ambiguous. Connect objects only when direction matters and their order alone is insufficient. Distinguish schematics, individual cases, and measurements. Preserve positions when those positions support the comparison.
 
-样图与图例使用同一套 sRGB 定义。文本和刻度取 ink，画布与实心标记白边取 paper，零线取 baseline，轴框取 frame，图例边框和比较线取 guide，其余辅助元素按 muted、separator 或 grid 取色。柱体纹路和边缘按填充色各通道乘以调色板的 edge_factor。透明度与抗锯齿形成的混合像素按底色和渲染过程追溯。
+## Color checks
 
-常规导出使用 `save_figure`（颜色检查依赖 pypdf）。已绘出的分级密度填充可传 `palette_maps=("cube_density_red",)`；其余连续色带优先通过具有数值数组的绘图对象自动识别。复核现有矢量图可运行 `python scripts/check_palette.py figure.pdf`，连续图按实际用途添加 `--cmap RdBu_r` 等参数。检查会报告未登记的绘制色或不支持的 PDF 编码。更新调色板后用 `python scripts/render_palette.py` 刷新色卡。
+Use the same sRGB definitions in the plot and legend. Use `ink` for text and ticks, `paper` for the canvas and white marker outlines, `baseline` for zero lines, `frame` for axes, and `guide` for legend edges and comparison lines. Use `muted`, `separator`, and `grid` for the corresponding supporting elements. Bar edges and hatches multiply each fill channel by the palette's `edge_factor`. Trace blended pixels to their base colors, opacity, and antialiasing.
+
+Use `save_figure` for routine exports. Color checking requires pypdf. For density fills drawn as discrete patches, pass the scale explicitly, for example `palette_maps=("cube_density_red",)`. Scalar artists with a numeric array supply their colormap automatically. To check an existing vector PDF, run `python scripts/check_palette.py figure.pdf` and add the scale it actually uses, for example `--cmap RdBu_r`. The checker reports unregistered paint colors and unsupported PDF encodings. After updating the palette, regenerate the chart with `python scripts/render_palette.py`.

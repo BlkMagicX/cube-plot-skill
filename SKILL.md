@@ -1,19 +1,19 @@
 ---
 name: cube-plot-style
-description: 通用科研绘图与改图规范，适用于过程与统计折线、柱状、散点、热力和定性比较图。
+description: Create and revise scientific figures, including trajectories, statistical line charts, bars, scatter plots, heatmaps, and qualitative comparisons.
 ---
 
 # Cube Plot Style
 
-用户显式调用 `$cube-plot-style` 时使用本技能。用户主动调用 `$research-code` 后，同一任务中所有新图和后续改图都使用本技能，无需再次点名。普通绘图请求或系统自动选中 research-code 不触发。远程工作时在 Mac 读取规范，在选定项目运行绘图代码。
+Use this skill when the user explicitly invokes `$cube-plot-style`. When the user explicitly invokes `$research-code`, apply this style to every new or revised figure in that task. An ordinary plotting request or automatic selection of `research-code` does not activate the skill. For remote work, read the skill on the Mac and run the plotting code in the selected project environment.
 
-绘图用色统一取自[调色板定义](references/palette.json)，对应[可视调色板](references/palette.png)。系列色按色系和档位选取；中性色、描边和连续色带按登记用途选取。透明度用于叠加，底色仍须能追溯到调色板。
+Use the [palette definition](references/palette.json) for all authored colors. The [visual palette](references/palette.png) shows the categorical shades, neutrals, derived edges, and continuous scales. When applying transparency, keep the underlying color traceable to the palette.
 
-先确定读者要比较的量、状态或关系，再查[样式参考对应图型](references/style-spec.md)。普通类别按[六色系四档调色板](references/palette.png)的行序取色，过程与轨迹折线用第 4 档，柱状图用第 2 档，统计折线用第 3 档；散点按成图点径、重叠程度和强调关系选档。同一色系内两分用 1、3 档，三分用 1、3、4 档，四分用全部四档。已有语义配色（如红蓝对照）优先，跨图沿用同一映射。混合图按面板选图型，整幅图共用字体、语义映射和以下规则。
+Choose the [chart type](references/style-spec.md) that expresses the quantity, state, or relationship the reader needs to compare. Assign categories in palette row order. Use shade 4 for trajectories, shade 2 for bars, and shade 3 for statistical lines. Select scatter shades at the final figure size based on point diameter, overlap, and emphasis. Within one family, use shades 1 and 3 for two ordered groups, 1, 3, and 4 for three, and all four for four. Preserve established color meanings across panels. In mixed figures, style each panel by chart type and keep typography and category assignments consistent throughout.
 
-1. **画必要的内容。** 默认画数据、必要的轴名、单位、刻度和图例或色条。质心、误差带、阈值、端点、方向箭头与边缘密度仅在本轮明确表达它们或缺它们就无法定义比较时加入。数值贴签、解释文字、圈选、装饰和重复标题须经用户许可。
-2. **图例只有两种位置。** 共用语义的多个子图只在组合图顶部居中放一个去重图例，各面板不画。分文件排版可单独导出这一份图例供顶部拼版。其余需要图例的面板各有且仅有一个轴内图例，双轴合并；让图例避开曲线、点簇、误差和柱体，必要时换角、换行或调整画幅。单一且含义明确的系列可省略图例。连续色条用来读数，相同尺度可以共用。
-3. **画布约 90% 用于有效内容。** 在最终尺寸上估算必要内容外包框（含轴、必要文字、图例和色条）面积占成品面积的比例，同时单独检查轴内空白和面板间距。先减外边距、空槽和过宽行列距，再调宽高与合理轴限。不得移点、拉伸图像、截极值或破坏零基线、等比几何与跨图尺度。
-4. **导出并读图。** 用 `save_figure` 在写入文件前检查绘制色。已有 Matplotlib PDF 用[配色检查脚本](scripts/check_palette.py)核对，声明该图实际使用的连续色带。默认矢量 PDF 加 600 DPI PNG，用户指定格式优先。按出版尺寸看两种输出；调整字体、留白、遮挡和裁切后再交付。计算与统计数据保持原义。
+1. **Include only what the comparison needs.** Draw the data, necessary axis labels, units, ticks, and a legend or colorbar where needed. Include centroids, uncertainty bands, thresholds, endpoints, arrows, or marginal densities only when requested or essential to the comparison. Get permission before adding value labels, explanatory text, callouts, decoration, or repeated titles.
+2. **Place each legend once.** For panels that share a key, center one deduplicated legend above the figure. A separately exported legend can occupy that same position in the final layout. Otherwise, use one complete in-axis legend per panel that needs one, combining entries from both axes of a dual-axis plot. Choose a position clear of the data and adjust wrapping or figure size if needed. A self-explanatory series may omit its legend. Panels using the same continuous scale may share a colorbar.
+3. **Aim for about 90% useful canvas coverage.** At publication size, estimate the bounding-box area of the necessary content, including axes, labels, legends, and colorbars, relative to the page. Check whitespace inside the axes and between panels separately. Trim outer margins and excess gaps first. Preserve genuine empty regions, extrema, zero baselines, equal aspect ratios, and comparable scales.
+4. **Inspect the exports.** Use `save_figure` to check paint colors before writing files. For existing Matplotlib PDFs, run the [palette checker](scripts/check_palette.py) with the continuous scales used in that figure. Default to vector PDF and 600 DPI PNG, or the user's requested formats. View each export at publication size and correct illegible type, overlap, excess margins, or clipping while preserving the data and statistical meaning.
 
-[Matplotlib 辅助函数](scripts/cube_plot.py)提供基础样式、折线标记描边、双轴折线与分组柱、轴内合并图例、顶部共享图例和导出。共享图例使用 Matplotlib 3.7+；传入所有参与的坐标轴（含副轴），在画完全部数据、设置轴限后布置。自动选位后仍以成图为准。
+The [Matplotlib helpers](scripts/cube_plot.py) provide marker outlines, dual-axis lines and grouped bars, merged in-axis legends, top shared legends, and checked export. Shared legends require Matplotlib 3.7 or later. Pass every participating axis, including twins, after plotting the data and setting limits. Check the final placement visually.
