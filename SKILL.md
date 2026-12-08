@@ -5,7 +5,7 @@ description: Create and revise scientific figures, including trajectories, stati
 
 # Cube Plot Style
 
-Use this skill when the user explicitly invokes `$cube-plot-style`. When the user explicitly invokes `$research-code`, apply this style to every new or revised figure in that task. An ordinary plotting request or automatic selection of `research-code` does not activate the skill. For remote work, read the skill on the Mac and run the plotting code in the selected project environment.
+Use this skill when the user explicitly invokes `$cube-plot-style`. When the user explicitly invokes `$occam-code-skill`, apply this style to every new or revised figure in that task. An ordinary plotting request or automatic selection of `occam-code-skill` does not activate the skill. For remote work, read the skill on the Mac and run the plotting code in the selected project environment.
 
 Use the [palette definition](references/palette.json) for all authored colors. The [visual palette](references/palette.png) shows the categorical shades, neutrals, derived edges, and continuous scales. When applying transparency, keep the underlying color traceable to the palette.
 
