@@ -7,6 +7,8 @@ description: Create and revise scientific figures, including trajectories, stati
 
 Use this skill when the user explicitly invokes `$cube-plot-style`. When the user explicitly invokes `$occam-code-skill`, apply this style to every new or revised figure in that task. An ordinary plotting request or automatic selection of `occam-code-skill` does not activate the skill. For remote work, read the skill on the Mac and run the plotting code in the selected project environment.
 
+When working in an active `$lonkey` session, keep its pinned server and workspace. Run the remote plotting script with Lonkey's `plot --python /path/to/project/python figures/chart.py` command to use the local Cube helpers and palette. The invocation rules above still apply.
+
 Use the [palette definition](references/palette.json) for all authored colors. The [visual palette](references/palette.png) shows the categorical shades, neutrals, derived edges, and continuous scales. When applying transparency, keep the underlying color traceable to the palette.
 
 Choose the [chart type](references/style-spec.md) that expresses the quantity, state, or relationship the reader needs to compare. Assign categories in palette row order. Use shade 4 for trajectories, shade 2 for bars, and shade 3 for statistical lines. Select scatter shades at the final figure size based on point diameter, overlap, and emphasis. Within one family, use shades 1 and 3 for two ordered groups, 1, 3, and 4 for three, and all four for four. Preserve established color meanings across panels. In mixed figures, style each panel by chart type and keep typography and category assignments consistent throughout.
