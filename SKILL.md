@@ -5,9 +5,9 @@ description: Create and revise scientific figures, including trajectories, stati
 
 # Cube Plot Style
 
-Use this skill when the user explicitly invokes `$cube-plot-style`. When the user explicitly invokes `$occam-code-skill`, apply this style to every new or revised figure in that task. An ordinary plotting request or automatic selection of `occam-code-skill` does not activate the skill. For remote work, read the skill on the Mac and run the plotting code in the selected project environment.
+Within a workspace opened or resumed by Forceps, automatically use this skill for every new or revised scientific figure, including standalone figure requests and follow-ups. Use the pinned remote workspace and its project interpreter. Forceps makes the local helpers and palette available to the plotting script through its `plot` command.
 
-When working in an active `$forceps` session, keep its pinned server and workspace. Run the remote plotting script with Forceps's `plot --python /path/to/project/python figures/chart.py` command to use the local Cube helpers and palette. The invocation rules above still apply.
+Outside Forceps, use this skill when the user explicitly invokes `$cube-plot-style`, or for figures in a task where the user explicitly invoked `$occam-code-skill`. Ordinary plotting requests outside those contexts retain the explicit-invocation policy.
 
 Use the [palette definition](references/palette.json) for all authored colors. The [visual palette](references/palette.png) shows the categorical shades, neutrals, derived edges, and continuous scales. When applying transparency, keep the underlying color traceable to the palette.
 
